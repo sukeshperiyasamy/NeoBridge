@@ -10,6 +10,7 @@ import { color } from '@neobridge/tokens';
 
 import { setOnFetched } from '@/api/cache';
 import { getOutbox } from '@/api/outbox';
+import { EvalBanner } from '@/components/eval-banner';
 import { LogoSplash } from '@/components/logo-splash';
 import { LanguageProvider } from '@/language';
 import { setupNotifications } from '@/notify';
@@ -43,6 +44,7 @@ export default function RootLayout() {
         <StatusBar style="dark" />
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.background } }} />
         <LogoSplash />
+        <EvalBanner />
       </SessionProvider>
     </LanguageProvider>
   );

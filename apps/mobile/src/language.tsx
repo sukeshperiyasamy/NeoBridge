@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { Platform } from 'react-native';
 
 import { defaultLanguage, setShowGloss, type UiLanguage } from '@neobridge/i18n';
 
@@ -19,13 +20,15 @@ export interface Settings {
 const LANG_KEY = 'neobridge.language';
 const SETTINGS_KEY = 'neobridge.settings';
 const defaults: Settings = { showEnglish: true, voice: true, primerDone: false };
+/** The web MVP is used by evaluators, so it opens in English; phones keep Hindi. A saved choice wins. */
+const initialLanguage: UiLanguage = Platform.OS === 'web' ? 'en' : defaultLanguage;
 
 type LanguageValue = [UiLanguage, (lang: UiLanguage) => void];
 const LanguageContext = createContext<LanguageValue | null>(null);
 const SettingsContext = createContext<[Settings, (patch: Partial<Settings>) => void, boolean] | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<UiLanguage>(defaultLanguage);
+  const [lang, setLangState] = useState<UiLanguage>(initialLanguage);
   const [settings, setSettings] = useState<Settings>(defaults);
   const [ready, setReady] = useState(false);
 

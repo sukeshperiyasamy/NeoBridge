@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { demoLogins, demoPasswordLogins } from '@neobridge/demo';
 import { pick } from '@neobridge/i18n';
@@ -244,6 +244,11 @@ export default function LoginScreen() {
           ))}
         </Card>
       )}
+      {Platform.OS === 'web' && (
+        <Pressable accessibilityRole="link" onPress={() => router.push('/install')} hitSlop={8}>
+          <Text style={styles.getApp}>{t('login.getApp')}</Text>
+        </Pressable>
+      )}
       {step === 'phone' && <TestTools />}
     </Screen>
   );
@@ -307,6 +312,7 @@ function TestTools() {
 const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 8 },
   section: { fontFamily: fontFamily.heading, fontSize: 20, color: color.text },
+  getApp: { fontFamily: fontFamily.bodySemiBold, fontSize: 15, color: color.action, textAlign: 'center', paddingVertical: 6 },
   demo: { backgroundColor: color.actionSoft, borderRadius: radius.tile, padding: 12 },
   demoRow: {
     flexDirection: 'row',
