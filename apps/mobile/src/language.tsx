@@ -20,7 +20,7 @@ export interface Settings {
 const LANG_KEY = 'neobridge.language';
 const SETTINGS_KEY = 'neobridge.settings';
 const defaults: Settings = { showEnglish: true, voice: true, primerDone: false };
-/** The web MVP is used by evaluators, so it opens in English; phones keep Hindi. A saved choice wins. */
+/** The web demo opens in English for visitors; phones keep Hindi. A saved choice wins. */
 const initialLanguage: UiLanguage = Platform.OS === 'web' ? 'en' : defaultLanguage;
 
 type LanguageValue = [UiLanguage, (lang: UiLanguage) => void];

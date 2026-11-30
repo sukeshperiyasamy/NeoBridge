@@ -30,7 +30,7 @@ function markSeen() {
 }
 
 /**
- * Web only: a short note for Health-a-thon evaluators: how to log in, that the
+ * Web only: a short note for visitors to the web demo: how to log in, that the
  * data is synthetic, and where to get the Android app (needed for the band).
  */
 export function EvalBanner() {

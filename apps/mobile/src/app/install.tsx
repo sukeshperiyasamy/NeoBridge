@@ -20,7 +20,7 @@ interface AppInfo {
 const WHY = ['install.w1', 'install.w2', 'install.w3', 'install.w4'] as const;
 const STEPS = ['install.s1', 'install.s2', 'install.s3', 'install.s4'] as const;
 
-/** Web page that hands evaluators the Android app (needed for the ESP32 band and SD backups). */
+/** Web page that hands visitors the Android app (needed for the ESP32 band and SD backups). */
 export default function InstallScreen() {
   const { t } = useT();
   const [info, setInfo] = useState<AppInfo | null | 'none'>(null);
