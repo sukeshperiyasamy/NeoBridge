@@ -7,9 +7,8 @@ import { getOutbox } from '@/api/outbox';
 import { DEMO_BAND_ALLOWED, getBandController } from '@/ble/band-controller';
 import { SIM_BAND } from '@/ble/sim-band';
 import { useBand } from '@/ble/use-band';
-import AppTabs from '@/components/app-tabs';
 import { RedAlertScreen } from '@/components/red-alert';
-import { motherTabs } from '@/components/tab-defs';
+import MotherTabs from '@/components/mother-tabs';
 import { useLanguage } from '@/language';
 import { notifyNow } from '@/notify';
 import { getMotherBridge } from '@/mother/bridge';
@@ -79,5 +78,5 @@ export default function MotherLayout() {
   const ep = band.episode;
   if (ep && !ep.closedAt && !ep.acknowledgedAt) return <RedAlertScreen trigger={ep.trigger} />;
 
-  return <AppTabs tabs={motherTabs} />;
+  return <MotherTabs />;
 }

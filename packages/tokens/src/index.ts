@@ -95,3 +95,40 @@ export const size = {
   listenButton: 64,
   screenGutter: 16,
 } as const;
+
+/**
+ * Home redesign (Figma "NeoBridge" › Behance › Section 1: Home Page,
+ * Home Page-Normal, Home Page-Critical). Lavender theme with a soft glow,
+ * white cards and a dark-plum KMC session card.
+ */
+export const home = {
+  /** page gradient: transparent white at 41% → lavender at the bottom */
+  gradientTo: "#e7e1fe",
+  ink: "#29213e",
+  heading: "#30263f",
+  value: "#31273d",
+  muted: "#8d8d8d",
+  subtle: "#6d6d6d",
+  divider: "#ebe6f2",
+  link: "#9e67d4",
+  cardShadow: "rgba(0, 0, 0, 0.12)",
+
+  ok: { fill: "#53b94a", ring: "#c5f5c1", chip: "#bfecbc", chipBorder: "rgba(53, 114, 49, 0.2)", ink: "#217b1a" },
+  alert: { fill: "#d95852", ring: "#f8dcdb", chip: "#ffd3d1", chipBorder: "rgba(217, 88, 82, 0.2)" },
+  warn: { fill: "#f4bc41", ring: "#fde9ca", ink: "#966113" },
+  grey: { fill: "#8e8a83", ring: "#ecebe8" },
+
+  tempTile: { bg: "rgba(253, 233, 202, 0.5)", border: "#fde9ca", label: "#966113" },
+  heartTile: { bg: "rgba(252, 213, 229, 0.5)", border: "#fcd5e5", label: "#a83b6d" },
+  iconTile: "#fafafa",
+
+  /** "listen" and "start session" coral */
+  coral: "#ed897c",
+  callGreen: "#53b94a",
+
+  session: { bg: "#3b2755", iconBg: "#634a7d", track: "#6b547f", fill: "#d4b5fa", label: "#e5daf1", target: "#f0e4fe" },
+
+  avatarRing: "#f5f1fb",
+
+  tab: { activeBg: "#eee6fa", active: "#5e368e", inactive: "#776a88", border: "#e9e4f0" },
+} as const;
